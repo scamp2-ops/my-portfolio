@@ -100,38 +100,39 @@
 </footer>
     
 <script>
-document.getElementById("contact-form").addEventListener("submit", function(event) {
-    event.preventDefault();
+const form = document.getElementById("contact-form");
 
-    const fields = [
-        ["contact-name", "name-error", "Please enter your name."],
-        ["contact-email", "email-error", "Please enter a valid email address."],
-        ["contact-subject", "subject-error", "Please enter a subject."],
-        ["contact-message", "message-error", "Please enter a message."]
-    ];
+const fields = [
+    ["contact-name", "name-error", "Please enter your name."],
+    ["contact-email", "email-error", "Please enter a valid email address."],
+    ["contact-subject", "subject-error", "Please enter a subject."],
+    ["contact-message", "message-error", "Please enter a message."]
+];
+
+form.noValidate = true;
+
+// Validate form on submission
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
 
     let firstInvalid = null;
 
     fields.forEach(function(item) {
         const input = document.getElementById(item[0]);
         const error = document.getElementById(item[1]);
-        const empty = input.value.trim() === "";
-        const invalidEmail = input.type === "email" &&
+
+        const invalid = input.value.trim() === "" ||
             !input.validity.valid;
-        const invalid = empty || invalidEmail;
 
-      error.textContent = invalid ? item[2] : "";
-
-if (invalid) {
-    error.setAttribute("role", "alert");
-} else {
-    error.removeAttribute("role");
-}
+        error.textContent = invalid ? item[2] : "";
 
         if (invalid) {
+            error.setAttribute("role", "alert");
             input.setAttribute("aria-invalid", "true");
+
             if (!firstInvalid) firstInvalid = input;
         } else {
+            error.removeAttribute("role");
             input.removeAttribute("aria-invalid");
         }
     });
@@ -144,6 +145,22 @@ if (invalid) {
     } else {
         status.textContent = "Form completed successfully. This is a demonstration form and does not send messages.";
     }
+});
+
+// Clear errors when fields are corrected
+fields.forEach(function(item) {
+    const input = document.getElementById(item[0]);
+    const error = document.getElementById(item[1]);
+
+    input.addEventListener("input", function() {
+        if (input.value.trim() !== "" && input.validity.valid) {
+            error.textContent = "";
+            error.removeAttribute("role");
+            input.removeAttribute("aria-invalid");
+        }
+
+        document.getElementById("form-status").textContent = "";
+    });
 });
 </script>
 
