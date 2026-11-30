@@ -279,3 +279,49 @@ legend {
         padding: 12px;
     }
 }
+/* GitHub Profile Section */
+.github-profile {
+    background-color: #dce8f0;
+    border: 2px solid #234e70;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.github-profile h2 {
+    color: #234e70;
+    margin-top: 0;
+}
+
+#github-info {
+    background-color: white;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.github-profile a {
+    color: #234e70;
+    font-weight: bold;
+}
+
+#toggle-details {
+    background-color: #234e70;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font: inherit;
+}
+
+#toggle-details:hover {
+    background-color: #173850;
+}
+
+#toggle-details:focus-visible,
+.github-profile a:focus-visible {
+    outline: 3px solid #234e70;
+    outline-offset: 4px;
+}
